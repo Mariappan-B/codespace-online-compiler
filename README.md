@@ -39,9 +39,14 @@ Never execute submitted source code with `eval`, `child_process`, shell commands
 ## Project structure
 
 ```text
-codespace-starter/
-├── client/                 # React application
+codespace-online-compiler/
+├── client/                 # React + TypeScript IDE frontend
 │   └── src/
+│       ├── components/     # Toolbar, LanguageSelector, Editor, InputPanel, OutputPanel, Modals
+│       ├── constants/      # Language templates & Monaco editor themes
+│       ├── hooks/          # Workspace preferences, keyboard shortcuts, resizable split
+│       ├── services/       # Centralized compiler API & snippet storage services
+│       ├── types/          # Shared TypeScript interfaces
 │       ├── App.tsx
 │       ├── main.tsx
 │       └── styles.css
@@ -51,6 +56,12 @@ codespace-starter/
 ├── package.json
 └── README.md
 ```
+
+## Frontend IDE features
+- **Monaco Editor** with syntax highlighting for C, C++, Java, Python 3, and C#, custom `CodeSpace Dark` / `VS Code Dark` / `High Contrast` / `Classic Light` themes, cursor indicator, and adjustable font size (`12px`–`24px`).
+- **Execution & I/O Console** with separate `Output`, `Compilation Errors`, and `Input (stdin)` tabs, status badge, execution time/memory metrics display (when returned by the API), and clear/copy actions.
+- **Workspace Controls** including resizable editor/console split, full-screen editor mode (`F11`), copy source code, default templates with `Reset`, and local Save/Load/Import/Download snippet management.
+- **Keyboard Shortcuts**: `Ctrl+Enter` or `F9` (Run), `Ctrl+S` (Save/Load), `Alt+L` (Clear output), `F11` (Full-screen), `Ctrl+=` / `Ctrl+-` (Font size).
 
 ## API
 - `GET /api/health` – service status
