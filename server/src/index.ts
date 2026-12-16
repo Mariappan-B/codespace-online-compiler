@@ -1,7 +1,14 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
+import { authRouter } from './modules/auth/auth.routes.js';
+import { programsRouter } from './modules/programs/programs.routes.js';
+import { historyRouter } from './modules/history/history.routes.js';
+import { sharingRouter } from './modules/sharing/sharing.routes.js';
+import { errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
 const port = Number(process.env.PORT || 5000);
@@ -87,4 +94,15 @@ app.post('/api/execute', async (req, res) => {
   }
 });
 
-app.listen(port, () => console.log(`CodeSpace API running at http://localhost:${port}`));
+app.use('/api/auth', authRouter);
+app.use('/api/programs', programsRouter);
+app.use('/api/history', historyRouter);
+app.use('/api', sharingRouter);
+app.use(errorHandler);
+
+export { app };
+
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectExecution && process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => console.log(`CodeSpace API running at http://localhost:${port}`));
+}
